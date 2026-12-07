@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeBuddy - Apna Time, Apna Buddy</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f5ff;text-align:center}
+.header{background:#6C5CE7;color:white;padding:40px 20px}
+.header h1{margin:0;font-size:38px}
+.header p{font-size:17px}
+.box{background:white;margin:20px;padding:20px;border-radius:15px;box-shadow:0 4px 10px #ddd}
+button{background:#25D366;color:white;border:0;padding:15px 25px;font-size:18px;border-radius:30px;width:90%}
+input{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radius:10px}
+h2{color:#6C5CE7}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>⏰ TimeBuddy</h1>
+<p>Apna Time, Apna Buddy - Study, Focus & Plan Karo Smart Tarike Se</p>
+</div>
+
+<div class="box">
+<h2>📚 Aaj Ka Plan Banao</h2>
+<input id="task" placeholder="Aaj kya karna hai? likho...">
+<button onclick="addTask()" style="background:#6C5CE7">Add Task +</button>
+<p id="list"></p>
+</div>
+
+<div class="box">
+<h2>⏳ Focus Timer - 25 Min</h2>
+<h1 id="timer">25:00</h1>
+<button onclick="startTimer()" style="background:#FF7675">Start Focus</button>
+</div>
+
+<div class="box">
+<h2>💬 Humse Baat Karo</h2>
+<p>Koi doubt ho ya plan chahiye? WhatsApp karo!</p>
+<a href="https://wa.me/919999999999"><button>WhatsApp Par Message Karo</button></a>
+</div>
+<p>Made with ❤️ by TimeBuddy</p>
+
+<script>
+function addTask(){
+let t=document.getElementById('task').value;
+if(t=="")return;
+document.getElementById('list').innerHTML+="<p>✅ "+t+"</p>";
+document.getElementById('task').value="";
+}
+let sec=1500, run=false;
+function startTimer(){
+if(run)return; run=true;
+setInterval(()=>{
+sec--; let m=Math.floor(sec/60); let s=sec%60;
+document.getElementById('timer').innerText=m+":"+(s<10?"0"+s:s);
+if(sec<=0) sec=1500;
+},1000);
+}
+</script>
+</body>
+</html>
