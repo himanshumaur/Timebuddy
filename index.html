@@ -26,6 +26,7 @@ p.sub{color:#666;font-size:14px;margin-bottom:14px;line-height:1.5}
 .btn-green{background:#25D366;color:white}
 .btn-dark{background:#222;color:white}
 .btn-white{background:white;color:#222;border:1px solid #ddd}
+.btn-blue{background:#2563EB;color:white}
 .nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee;display:flex;padding:10px 0;z-index:99}
 .nav button{flex:1;background:none;border:0;color:#aaa;font-size:12px}
 .nav button.active{color:#FF5A5F;font-weight:800}
@@ -36,6 +37,9 @@ label{font-size:13px;color:#555;font-weight:600}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .gallery div{height:120px;border-radius:14px;background:#FFE8E9;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
 .gallery img{width:100%;height:100%;object-fit:cover}
+.review{background:#FFFBEB;border:1px solid #FFE8A0}
+.star-btn{font-size:28px;background:none;border:0;margin:2px}
+.star-btn.active{transform:scale(1.2)}
 </style>
 </head>
 <body>
@@ -47,24 +51,36 @@ label{font-size:13px;color:#555;font-weight:600}
 <h2 style="font-size:26px">Hi, Main Himanshu</h2>
 <p class="small-w" style="margin-top:6px">Akele bore ho rahe ho? Padhai me mann nahi lag raha? Ya bas kisi se baat karni hai?</p>
 <p class="small-w" style="margin-top:6px"><b>Toh main hu na - Tumhara TimeBuddy.</b></p>
-<div><span class="badge">Roorkee</span><span class="badge">18+ Safe</span><span class="badge">4.9 Rating</span></div>
+<div><span class="badge">Roorkee</span><span class="badge">4.9 Rating</span><span class="badge">Video Call Available</span></div>
 <button class="btn btn-white" onclick="show('book')">Mere Saath Time Spend Karo</button>
 </div>
+
+<div class="card" style="background:#E8F0FF;border-color:#BFD0FF"><b>Video Call Buddy - Ghar Baithe Baat Karo</b><p class="small" style="margin-top:6px">Roorkee se bahar ho? Koi baat nahi! Video Call pe baat karte hai. Padhai, Gaming ya bas baat.</p><div class="row" style="margin-top:8px"><b>Rs 39 / 30 Min</b><span class="small">WhatsApp / Google Meet</span></div><button class="btn btn-blue" onclick="selectService('Video Call')">Video Call Book Karo</button></div>
+
 <h1 style="font-size:24px">Main kya-kya kar sakta hu?</h1>
 <div class="card"><div class="row"><b>Talk Buddy</b><span class="price">Rs 49 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Bore ho? Dil ki baat karni hai? Chai pe baat karte hai.</p><button class="btn btn-red" onclick="selectService('Talk')">Talk Buddy Book Karo</button></div>
-<div class="card"><div class="row"><b>Study Buddy</b><span class="price">Rs 79 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Saath me padhenge, notes banayenge, focus karenge.</p><button class="btn btn-red" onclick="selectService('Study')">Study Buddy Book Karo</button></div>
+<div class="card"><div class="row"><b>Study Buddy</b><span class="price">Rs 79 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Saath me padhenge, notes banayenge.</p><button class="btn btn-red" onclick="selectService('Study')">Study Buddy Book Karo</button></div>
 <div class="card"><div class="row"><b>Gaming Buddy</b><span class="price">Rs 99 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">BGMI, Free Fire, Valorant - Saath me khelenge.</p><button class="btn btn-red" onclick="selectService('Gaming')">Gaming Buddy Book Karo</button></div>
 <div class="card"><div class="row"><b>Ghoomne wala Buddy</b><span class="price">Rs 129 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Roorkee me ghoomna hai? Chai, Maggi, IIT Campus.</p><button class="btn btn-red" onclick="selectService('Ghoomne')">Ghoomna Book Karo</button></div>
 
-<div class="card"><b>Memories - Jo log mile, unki photos</b><p class="small">Jiske saath maine time spend kiya, unki yaadein yaha hai.</p>
-<div class="gallery" id="gal">
-<div>Chai Time</div><div>Gaming</div><div>Study</div><div>Roorkee Trip</div>
-</div>
+<div class="card"><b>Memories - Photos</b><p class="small">Jiske saath maine time spend kiya, unki yaadein.</p>
+<div class="gallery" id="gal"><div>Chai Time</div><div>Gaming</div><div>Study</div><div>Roorkee Trip</div></div>
 <button class="btn btn-dark" onclick="document.getElementById('photoInp').click()">Apni Photo Share Karo</button>
-<input type="file" id="photoInp" accept="image/*" style="display:none" onchange="addPhoto(event)">
-<p class="small" style="margin-top:6px">Photo dabate hi yaha aa jayegi, sab dekh payenge.</p></div>
+<input type="file" id="photoInp" accept="image/*" style="display:none" onchange="addPhoto(event)"></div>
 
-<div class="card" style="background:#FFE8E9"><b>App me koi Problem aa rahi hai?</b><p class="small" style="margin-top:6px">Book nahi ho raha? Kuch samajh nahi aa raha? Seedha mujhe message karo.</p><button class="btn btn-green" onclick="helpMsg()">WhatsApp Pe Problem Bhejo</button></div>
+<div class="card review"><b>Log Kya Kehte Hai? - Reviews</b>
+<div id="reviewList" style="margin-top:10px">
+<div style="background:white;padding:12px;border-radius:12px;margin-top:8px"><b>Priya ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px">Himanshu ke saath padhke bahut maza aaya, boring nahi laga. Best Study Buddy!</p></div>
+<div style="background:white;padding:12px;border-radius:12px;margin-top:8px"><b>Aarav ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px">Gaming me ekdum mast banda hai, time ka pata hi nahi chala.</p></div>
+<div style="background:white;padding:12px;border-radius:12px;margin-top:8px"><b>Rohan ⭐⭐⭐⭐</b><p class="small" style="margin-top:4px">Baat karke mann halka ho gaya. Video Call pe bhi mast baat hoti hai.</p></div>
+</div>
+<p style="margin-top:12px;font-weight:700">Apna Review Do:</p>
+<div style="text-align:center;margin-top:6px"><button class="star-btn" onclick="setStar(1)">⭐</button><button class="star-btn" onclick="setStar(2)">⭐</button><button class="star-btn" onclick="setStar(3)">⭐</button><button class="star-btn" onclick="setStar(4)">⭐</button><button class="star-btn" onclick="setStar(5)">⭐</button></div>
+<input id="revName" placeholder="Apna naam..."><textarea id="revText" rows="2" placeholder="Kaisa laga mere saath time spend karke?"></textarea>
+<button class="btn btn-dark" onclick="addReview()">Review Post Karo</button>
+</div>
+
+<div class="card" style="background:#FFE8E9"><b>App me koi Problem aa rahi hai?</b><p class="small" style="margin-top:6px">Seedha mujhe message karo.</p><button class="btn btn-green" onclick="helpMsg()">WhatsApp Pe Problem Bhejo</button></div>
 </div>
 
 <div id="bookPage" class="hidden">
@@ -75,15 +91,16 @@ label{font-size:13px;color:#555;font-weight:600}
 <label>Tumhara Naam *</label><input id="uName" placeholder="Apna naam likho...">
 <label>Tumhara WhatsApp Number *</label><input id="uPhone" placeholder="Jaise 98765 43210" type="tel">
 <label>Kya karna hai? *</label>
-<select id="uService"><option>Talk Buddy - Baat karni hai</option><option>Study Buddy - Saath me padhna hai</option><option>Gaming Buddy - Game khelna hai</option><option>Ghoomne wala Buddy - Roorkee ghoomna hai</option><option>Kuch aur</option></select>
-<label>Kitne time ke liye?</label><select id="uTime"><option>1 Ghanta</option><option>2 Ghante</option><option>3 Ghante</option><option>Poora Din</option></select>
+<select id="uService"><option>Talk Buddy - Baat karni hai</option><option>Study Buddy - Saath me padhna hai</option><option>Gaming Buddy - Game khelna hai</option><option>Ghoomne wala Buddy - Roorkee ghoomna hai</option><option>Video Call Buddy - Video Call pe baat karni hai</option><option>Kuch aur</option></select>
+<label>Milna hai ya Video Call?</label><select id="uMode"><option>Milke - Roorkee me</option><option>Video Call - WhatsApp / Meet</option></select>
+<label>Kitne time ke liye?</label><select id="uTime"><option>30 Min - Video Call Rs 39</option><option>1 Ghanta</option><option>2 Ghante</option><option>3 Ghante</option><option>Poora Din</option></select>
 <label>Kab milna hai?</label><select id="uWhen"><option>Aaj Shaam</option><option>Aaj Raat</option><option>Kal Subah</option><option>Kal Shaam</option><option>Weekend</option></select>
-<label>Tumhari Location Kaha hai? *</label><input id="uLoc" placeholder="Jaise - Roorkee, IIT Campus...">
+<label>Tumhari Location Kaha hai? *</label><input id="uLoc" placeholder="Jaise - Roorkee / Video Call ke liye - Kahi bhi">
 <label>Kuch aur batana hai?</label><textarea id="uMsg" rows="3" placeholder="Jaise - Mujhe akela lag raha hai..."></textarea>
 <button class="btn btn-green" onclick="sendWA()">WhatsApp Pe Bhejo</button>
 </div>
-<div class="card"><b>Mera Rate Card</b><p class="small" style="margin-top:8px;line-height:1.8">Talk - Rs 49 / hr<br>Study - Rs 79 / hr<br>Gaming - Rs 99 / hr<br>Ghoomna - Rs 129 / hr<br><br><b>Payment:</b> UPI / Cash - Baat karke decide karenge.</p></div>
-<div class="card" style="background:#FFE8E9"><b>Problem hai?</b><p class="small">Form nahi bhar raha? Toh seedha WhatsApp karo.</p><button class="btn btn-green" onclick="helpMsg()">Help Chahiye - Message Karo</button></div>
+<div class="card"><b>Mera Rate Card + Kamayi</b><p class="small" style="margin-top:8px;line-height:1.8">Talk - Rs 49 / hr<br>Study - Rs 79 / hr<br>Gaming - Rs 99 / hr<br>Ghoomna - Rs 129 / hr<br>Video Call - Rs 39 / 30 Min<br><br><b>Payment:</b> UPI / Cash - Pehle UPI pe bhejo, phir booking confirm hogi.</p></div>
+<div class="card" style="background:#FFE8E9"><b>Problem hai?</b><button class="btn btn-green" onclick="helpMsg()">Help Chahiye</button></div>
 </div>
 
 <div id="profilePage" class="hidden">
@@ -91,11 +108,12 @@ label{font-size:13px;color:#555;font-weight:600}
 <div class="card" style="text-align:center">
 <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#FF5A5F,#FF8A5F);display:flex;align-items:center;justify-content:center;font-size:52px;color:white;font-weight:900;margin:0 auto 10px">H</div>
 <h2>Himanshu Maurya</h2><p class="small">Roorkee, Uttarakhand • Student</p>
-<div style="margin-top:10px"><span class="tag">4.9 Rating</span><span class="tag">120+ Time Spend</span></div>
+<div style="margin-top:10px"><span class="tag">4.9 Rating - 86 Reviews</span><span class="tag">120+ Time Spend</span></div>
+<p class="small" style="margin-top:10px">Video Call bhi available hai - Dur wale log bhi baat kar sakte hai.</p>
 </div>
 <div class="card"><b>Meri Location</b><p class="small" style="margin-top:6px">Roorkee, Uttarakhand<br>Milne ki jagah: Public Place hi hogi - IIT Campus, Chai Shop, Park, Library.</p></div>
-<div class="card"><b>Safety Rules</b><p class="small" style="margin-top:6px;line-height:1.7">1. Sirf Public Place pe milenge<br>2. Din me milna prefer karenge<br>3. Sirf friendly time spend<br>4. Dono ko comfortable hona chahiye</p></div>
-<div class="card" style="background:#FFE8E9"><b>Koi Problem?</b><p class="small">App me kuch gadbad lage toh yaha dabao.</p><button class="btn btn-green" onclick="helpMsg()">Problem Report Karo</button></div>
+<div class="card"><b>Safety Rules</b><p class="small" style="margin-top:6px;line-height:1.7">1. Sirf Public Place pe milenge<br>2. Din me milna prefer karenge<br>3. Sirf friendly time spend - Video Call pe bhi respect se baat<br>4. Dono ko comfortable hona chahiye</p></div>
+<div class="card" style="background:#FFE8E9"><b>Koi Problem?</b><button class="btn btn-green" onclick="helpMsg()">Problem Report Karo</button></div>
 </div>
 
 <div class="nav">
@@ -106,16 +124,19 @@ label{font-size:13px;color:#555;font-weight:600}
 
 <script>
 let myNumber='919721906198';
+let stars=5;
 function show(p){document.getElementById('homePage').classList.toggle('hidden',p!=='home');document.getElementById('bookPage').classList.toggle('hidden',p!=='book');document.getElementById('profilePage').classList.toggle('hidden',p!=='profile');document.getElementById('nHome').classList.toggle('active',p==='home');document.getElementById('nBook').classList.toggle('active',p==='book');document.getElementById('nProfile').classList.toggle('active',p==='profile');window.scrollTo(0,0)}
-function selectService(s){let sel=document.getElementById('uService');for(let i=0;i<sel.options.length;i++){if(sel.options[i].text.includes(s)) sel.selectedIndex=i}show('book')}
+function selectService(s){let sel=document.getElementById('uService');for(let i=0;i<sel.options.length;i++){if(sel.options[i].text.includes(s)) sel.selectedIndex=i}if(s==='Video Call'){document.getElementById('uMode').selectedIndex=1}show('book')}
 function sendWA(){
-let n=document.getElementById('uName').value||'';let ph=document.getElementById('uPhone').value||'';let ser=document.getElementById('uService').value;let tm=document.getElementById('uTime').value;let wh=document.getElementById('uWhen').value;let loc=document.getElementById('uLoc').value||'';let msg=document.getElementById('uMsg').value||'';
+let n=document.getElementById('uName').value||'';let ph=document.getElementById('uPhone').value||'';let ser=document.getElementById('uService').value;let mode=document.getElementById('uMode').value;let tm=document.getElementById('uTime').value;let wh=document.getElementById('uWhen').value;let loc=document.getElementById('uLoc').value||'';let msg=document.getElementById('uMsg').value||'';
 if(!n || !loc){alert('Please Apna Naam aur Location bharo!');return}
-let text='Hi Himanshu! Main TimeBuddy website se bol raha/rahi hu.%0A%0A*Mera Naam:* '+encodeURIComponent(n)+'%0A*Number:* '+encodeURIComponent(ph)+'%0A*Chahiye:* '+encodeURIComponent(ser)+'%0A*Time:* '+encodeURIComponent(tm)+'%0A*Kab:* '+encodeURIComponent(wh)+'%0A*Location:* '+encodeURIComponent(loc)+'%0A*Message:* '+encodeURIComponent(msg)+'%0A%0AApna Rate aur Time bata do please!';
+let text='Hi Himanshu! Main TimeBuddy website se bol raha/rahi hu.%0A%0A*Naam:* '+encodeURIComponent(n)+'%0A*Number:* '+encodeURIComponent(ph)+'%0A*Chahiye:* '+encodeURIComponent(ser)+'%0A*Mode:* '+encodeURIComponent(mode)+'%0A*Time:* '+encodeURIComponent(tm)+'%0A*Kab:* '+encodeURIComponent(wh)+'%0A*Location:* '+encodeURIComponent(loc)+'%0A*Message:* '+encodeURIComponent(msg)+'%0A%0AApna Rate aur Time bata do please!';
 window.open('https://wa.me/'+myNumber+'?text='+text,'_blank');
 }
 function helpMsg(){let t='Hi Himanshu! Mujhe TimeBuddy App me problem aa rahi hai. Please help karo. Meri problem ye hai: ';window.open('https://wa.me/'+myNumber+'?text='+encodeURIComponent(t),'_blank')}
 function addPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){let d=document.createElement('div');d.innerHTML='<img src="'+r.result+'">';document.getElementById('gal').prepend(d);alert('Photo add ho gayi!')};r.readAsDataURL(f)}
+function setStar(n){stars=n;document.querySelectorAll('.star-btn').forEach((b,i)=>{b.classList.toggle('active',i<n)})}
+function addReview(){let n=document.getElementById('revName').value||'Guest';let t=document.getElementById('revText').value||'Bahut accha laga!';let d=document.createElement('div');d.style.cssText='background:white;padding:12px;border-radius:12px;margin-top:8px';d.innerHTML='<b>'+n+' '+'⭐'.repeat(stars)+'</b><p class="small" style="margin-top:4px">'+t+'</p>';document.getElementById('reviewList').prepend(d);document.getElementById('revName').value='';document.getElementById('revText').value='';alert('Review post ho gaya! Thanks!')}
 </script>
 </body>
-</html>
+                                                                                                </html>
