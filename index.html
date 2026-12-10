@@ -10,11 +10,17 @@ body{background:#FFF8F0;color:#222;padding:16px;padding-bottom:95px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:24px;font-weight:900} .logo span{color:#FF5A5F}
 .pill{background:#0a9e4a;color:white;padding:7px 13px;border-radius:20px;font-size:12px}
-h1{font-size:30px;margin:18px 0 4px;line-height:1.15}
+.free{background:linear-gradient(135deg,#FFD93D,#FF9A00);color:#000;text-align:center;padding:12px;border-radius:14px;font-weight:900;font-size:15px;margin:12px 0;box-shadow:0 4px 12px rgba(255,180,0,.3)}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 10px}
+.story{text-align:center;min-width:62px}
+.story .c{width:58px;height:58px;border-radius:50%;border:3px solid #FF5A5F;padding:2px;background:white;margin:0 auto}
+.story .c div{width:100%;height:100%;border-radius:50%;background:#FFE8E9;display:flex;align-items:center;justify-content:center;font-size:24px}
+.story p{font-size:11px;margin-top:4px;color:#555}
+h1{font-size:30px;margin:10px 0 4px;line-height:1.15}
 p.sub{color:#666;font-size:14px;margin-bottom:14px;line-height:1.5}
 .card{background:white;border:1px solid #eee;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .hero{background:linear-gradient(135deg,#FF5A5F,#FF8A5F);color:white;border:0}
-.hero .avatar{width:90px;height:90px;border-radius:50%;background:white;color:#FF5A5F;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;margin-bottom:10px}
+.hero .avatar{width:90px;height:90px;border-radius:50%;background:white;color:#FF5A5F;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;margin-bottom:10px;border:3px solid white}
 .row{display:flex;justify-content:space-between;align-items:center}
 .small{color:#888;font-size:12px;line-height:1.5}
 .small-w{color:#FFE8E8;font-size:13px}
@@ -26,9 +32,8 @@ p.sub{color:#666;font-size:14px;margin-bottom:14px;line-height:1.5}
 .btn-green{background:#25D366;color:white}
 .btn-dark{background:#222;color:white}
 .btn-white{background:white;color:#222;border:1px solid #ddd}
-.btn-blue{background:#2563EB;color:white}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee;display:flex;padding:10px 0;z-index:99}
-.nav button{flex:1;background:none;border:0;color:#aaa;font-size:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee;display:flex;padding:8px 0;z-index:99}
+.nav button{flex:1;background:none;border:0;color:#aaa;font-size:11px}
 .nav button.active{color:#FF5A5F;font-weight:800}
 .nav b{font-size:20px;display:block}
 .hidden{display:none}
@@ -37,50 +42,61 @@ label{font-size:13px;color:#555;font-weight:600}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .gallery div{height:120px;border-radius:14px;background:#FFE8E9;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
 .gallery img{width:100%;height:100%;object-fit:cover}
-.review{background:#FFFBEB;border:1px solid #FFE8A0}
-.star-btn{font-size:28px;background:none;border:0;margin:2px}
-.star-btn.active{transform:scale(1.2)}
+.earn{background:linear-gradient(135deg,#222,#444);color:white}
+.review{border-bottom:1px solid #eee;padding:12px 0}
+.review:last-child{border:0}
 </style>
 </head>
 <body>
 
 <div id="homePage">
-<div class="top"><div class="logo">Time<span>Buddy</span></div><div class="pill">Online - Roorkee</div></div>
+<div class="top"><div class="logo">Time<span>Buddy</span></div><div class="pill">● Online - Roorkee</div></div>
+
+<div class="free">🔥 Pehli Booking pe ₹20 OFF 🔥<div style="font-size:12px;font-weight:400;margin-top:2px">Aaj Hi Book Karo, Offer Limited Hai</div></div>
+
+<div class="stories">
+<div class="story"><div class="c"><div>😎</div></div><p>Himanshu</p></div>
+<div class="story"><div class="c"><div>☕</div></div><p>Chai Time</p></div>
+<div class="story"><div class="c"><div>🎮</div></div><p>Gaming</p></div>
+<div class="story"><div class="c"><div>📚</div></div><p>Study</p></div>
+<div class="story"><div class="c"><div>⭐</div></div><p>Reviews</p></div>
+<div class="story"><div class="c"><div>🚶</div></div><p>Ghoomna</p></div>
+</div>
+
 <div class="card hero">
 <div class="avatar">H</div>
-<h2 style="font-size:26px">Hi, Main Himanshu</h2>
+<h2 style="font-size:26px">Hi, Main Himanshu 👋</h2>
 <p class="small-w" style="margin-top:6px">Akele bore ho rahe ho? Padhai me mann nahi lag raha? Ya bas kisi se baat karni hai?</p>
 <p class="small-w" style="margin-top:6px"><b>Toh main hu na - Tumhara TimeBuddy.</b></p>
-<div><span class="badge">Roorkee</span><span class="badge">4.9 Rating</span><span class="badge">Video Call Available</span></div>
-<button class="btn btn-white" onclick="show('book')">Mere Saath Time Spend Karo</button>
+<div><span class="badge">🟢 Abhi Online Hu</span><span class="badge">Roorkee</span><span class="badge">4.9 Rating</span></div>
+<button class="btn btn-white" onclick="show('book')">Mere Saath Time Spend Karo →</button>
 </div>
-
-<div class="card" style="background:#E8F0FF;border-color:#BFD0FF"><b>Video Call Buddy - Ghar Baithe Baat Karo</b><p class="small" style="margin-top:6px">Roorkee se bahar ho? Koi baat nahi! Video Call pe baat karte hai. Padhai, Gaming ya bas baat.</p><div class="row" style="margin-top:8px"><b>Rs 39 / 30 Min</b><span class="small">WhatsApp / Google Meet</span></div><button class="btn btn-blue" onclick="selectService('Video Call')">Video Call Book Karo</button></div>
 
 <h1 style="font-size:24px">Main kya-kya kar sakta hu?</h1>
-<div class="card"><div class="row"><b>Talk Buddy</b><span class="price">Rs 49 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Bore ho? Dil ki baat karni hai? Chai pe baat karte hai.</p><button class="btn btn-red" onclick="selectService('Talk')">Talk Buddy Book Karo</button></div>
-<div class="card"><div class="row"><b>Study Buddy</b><span class="price">Rs 79 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Saath me padhenge, notes banayenge.</p><button class="btn btn-red" onclick="selectService('Study')">Study Buddy Book Karo</button></div>
-<div class="card"><div class="row"><b>Gaming Buddy</b><span class="price">Rs 99 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">BGMI, Free Fire, Valorant - Saath me khelenge.</p><button class="btn btn-red" onclick="selectService('Gaming')">Gaming Buddy Book Karo</button></div>
-<div class="card"><div class="row"><b>Ghoomne wala Buddy</b><span class="price">Rs 129 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Roorkee me ghoomna hai? Chai, Maggi, IIT Campus.</p><button class="btn btn-red" onclick="selectService('Ghoomne')">Ghoomna Book Karo</button></div>
+<div class="card"><div class="row"><b>💬 Talk Buddy</b><span class="price">₹49 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Bore ho? Dil ki baat karni hai? Chai pe baat karte hai.</p><button class="btn btn-red" onclick="selectService('Talk Buddy')">Talk Buddy Book Karo</button></div>
+<div class="card"><div class="row"><b>📚 Study Buddy</b><span class="price">₹79 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Saath me padhenge, notes banayenge, focus karenge.</p><button class="btn btn-red" onclick="selectService('Study Buddy')">Study Buddy Book Karo</button></div>
+<div class="card"><div class="row"><b>🎮 Gaming Buddy</b><span class="price">₹99 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">BGMI, Free Fire, Valorant - Saath me khelenge.</p><button class="btn btn-red" onclick="selectService('Gaming Buddy')">Gaming Buddy Book Karo</button></div>
+<div class="card"><div class="row"><b>🚶 Ghoomne wala Buddy</b><span class="price">₹129 <small>/ hr</small></span></div><p class="small" style="margin-top:6px">Roorkee me ghoomna hai? Chai, Maggi, IIT Campus.</p><button class="btn btn-red" onclick="selectService('Ghoomne wala Buddy')">Ghoomna Book Karo</button></div>
 
-<div class="card"><b>Memories - Photos</b><p class="small">Jiske saath maine time spend kiya, unki yaadein.</p>
-<div class="gallery" id="gal"><div>Chai Time</div><div>Gaming</div><div>Study</div><div>Roorkee Trip</div></div>
-<button class="btn btn-dark" onclick="document.getElementById('photoInp').click()">Apni Photo Share Karo</button>
-<input type="file" id="photoInp" accept="image/*" style="display:none" onchange="addPhoto(event)"></div>
+<div class="card" style="background:#E8FFF0;border:2px solid #25D366"><b>👥 Group Booking - Zyada Maza, Zyada Fayda!</b><p class="small" style="margin-top:6px;color:#333">Dost ke saath aao! 3-4 dost ek saath book karo. Time wahi 1 ghanta, maza 4 guna!</p><p style="font-weight:900;margin-top:8px">Group (3-4 log) - ₹149 / hr</p><button class="btn btn-green" onclick="selectService('Group Booking')">Group Book Karo 👥</button></div>
 
-<div class="card review"><b>Log Kya Kehte Hai? - Reviews</b>
-<div id="reviewList" style="margin-top:10px">
-<div style="background:white;padding:12px;border-radius:12px;margin-top:8px"><b>Priya ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px">Himanshu ke saath padhke bahut maza aaya, boring nahi laga. Best Study Buddy!</p></div>
-<div style="background:white;padding:12px;border-radius:12px;margin-top:8px"><b>Aarav ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px">Gaming me ekdum mast banda hai, time ka pata hi nahi chala.</p></div>
-<div style="background:white;padding:12px;border-radius:12px;margin-top:8px"><b>Rohan ⭐⭐⭐⭐</b><p class="small" style="margin-top:4px">Baat karke mann halka ho gaya. Video Call pe bhi mast baat hoti hai.</p></div>
+<div class="card"><b>📸 Memories - Jo log mile, unki photos</b><p class="small">Jiske saath maine time spend kiya, unki yaadein yaha hai.</p>
+<div class="gallery" id="gal">
+<div>☕ Chai Time</div><div>🎮 Gaming</div><div>📚 Study</div><div>🚶 Roorkee Trip</div>
 </div>
-<p style="margin-top:12px;font-weight:700">Apna Review Do:</p>
-<div style="text-align:center;margin-top:6px"><button class="star-btn" onclick="setStar(1)">⭐</button><button class="star-btn" onclick="setStar(2)">⭐</button><button class="star-btn" onclick="setStar(3)">⭐</button><button class="star-btn" onclick="setStar(4)">⭐</button><button class="star-btn" onclick="setStar(5)">⭐</button></div>
-<input id="revName" placeholder="Apna naam..."><textarea id="revText" rows="2" placeholder="Kaisa laga mere saath time spend karke?"></textarea>
-<button class="btn btn-dark" onclick="addReview()">Review Post Karo</button>
+<button class="btn btn-dark" onclick="document.getElementById('photoInp').click()">📸 Apni Photo Share Karo</button>
+<input type="file" id="photoInp" accept="image/*" style="display:none" onchange="addPhoto(event)">
+<p class="small" style="margin-top:6px">Photo dabate hi yaha aa jayegi, sab dekh payenge.</p></div>
+
+<div class="card"><b>⭐ Log kya kehte hai?</b>
+<div class="review"><b>Aadi ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px;color:#444;font-size:13px">"Bhai ke saath bahut maza aa gaya, bahut funny hai. Dobara pakka milunga!"</p></div>
+<div class="review"><b>Priya ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px;color:#444;font-size:13px">"Himanshu ke saath padhke bahut maza aaya. Study Buddy best hai."</p></div>
+<div class="review"><b>Aarav ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px;color:#444;font-size:13px">"Gaming me ekdum mast banda hai. BGMI me pro hai!"</p></div>
+<div class="review"><b>Rohan ⭐⭐⭐⭐⭐</b><p class="small" style="margin-top:4px;color:#444;font-size:13px">"Dur se Video Call pe baat ki, aisa laga paas hi baithe hai."</p></div>
+<button class="btn btn-red" onclick="show('book')">Apna Review Dene Ke Liye Book Karo ❤️</button>
 </div>
 
-<div class="card" style="background:#FFE8E9"><b>App me koi Problem aa rahi hai?</b><p class="small" style="margin-top:6px">Seedha mujhe message karo.</p><button class="btn btn-green" onclick="helpMsg()">WhatsApp Pe Problem Bhejo</button></div>
+<div class="card" style="background:#FFE8E9"><b>😢 App me koi Problem aa rahi hai?</b><p class="small" style="margin-top:6px">Book nahi ho raha? Payment me dikkat? Kuch bhi ho, seedha mujhe message karo.</p><button class="btn btn-green" onclick="helpMsg()">WhatsApp Pe Problem Bhejo 🆘</button></div>
 </div>
 
 <div id="bookPage" class="hidden">
@@ -91,16 +107,14 @@ label{font-size:13px;color:#555;font-weight:600}
 <label>Tumhara Naam *</label><input id="uName" placeholder="Apna naam likho...">
 <label>Tumhara WhatsApp Number *</label><input id="uPhone" placeholder="Jaise 98765 43210" type="tel">
 <label>Kya karna hai? *</label>
-<select id="uService"><option>Talk Buddy - Baat karni hai</option><option>Study Buddy - Saath me padhna hai</option><option>Gaming Buddy - Game khelna hai</option><option>Ghoomne wala Buddy - Roorkee ghoomna hai</option><option>Video Call Buddy - Video Call pe baat karni hai</option><option>Kuch aur</option></select>
-<label>Milna hai ya Video Call?</label><select id="uMode"><option>Milke - Roorkee me</option><option>Video Call - WhatsApp / Meet</option></select>
-<label>Kitne time ke liye?</label><select id="uTime"><option>30 Min - Video Call Rs 39</option><option>1 Ghanta</option><option>2 Ghante</option><option>3 Ghante</option><option>Poora Din</option></select>
+<select id="uService"><option>💬 Talk Buddy - Baat karni hai</option><option>📚 Study Buddy - Saath me padhna hai</option><option>🎮 Gaming Buddy - Game khelna hai</option><option>🚶 Ghoomne wala Buddy - Roorkee ghoomna hai</option><option>👥 Group Booking - 3-4 dost saath</option><option>❓ Kuch aur</option></select>
+<label>Kitne time ke liye?</label><select id="uTime"><option>1 Ghanta</option><option>2 Ghante</option><option>3 Ghante</option><option>Poora Din</option></select>
 <label>Kab milna hai?</label><select id="uWhen"><option>Aaj Shaam</option><option>Aaj Raat</option><option>Kal Subah</option><option>Kal Shaam</option><option>Weekend</option></select>
-<label>Tumhari Location Kaha hai? *</label><input id="uLoc" placeholder="Jaise - Roorkee / Video Call ke liye - Kahi bhi">
+<label>Tumhari Location Kaha hai? *</label><input id="uLoc" placeholder="Jaise - Roorkee, IIT Campus / Civil Lines...">
 <label>Kuch aur batana hai?</label><textarea id="uMsg" rows="3" placeholder="Jaise - Mujhe akela lag raha hai..."></textarea>
-<button class="btn btn-green" onclick="sendWA()">WhatsApp Pe Bhejo</button>
+<button class="btn btn-green" onclick="sendWA()">WhatsApp Pe Bhejo 📩</button>
 </div>
-<div class="card"><b>Mera Rate Card + Kamayi</b><p class="small" style="margin-top:8px;line-height:1.8">Talk - Rs 49 / hr<br>Study - Rs 79 / hr<br>Gaming - Rs 99 / hr<br>Ghoomna - Rs 129 / hr<br>Video Call - Rs 39 / 30 Min<br><br><b>Payment:</b> UPI / Cash - Pehle UPI pe bhejo, phir booking confirm hogi.</p></div>
-<div class="card" style="background:#FFE8E9"><b>Problem hai?</b><button class="btn btn-green" onclick="helpMsg()">Help Chahiye</button></div>
+<div class="card"><b>💰 Mera Rate Card</b><p class="small" style="margin-top:8px;line-height:1.8">💬 Talk - ₹49 / hr<br>📚 Study - ₹79 / hr<br>🎮 Gaming - ₹99 / hr<br>🚶 Ghoomna - ₹129 / hr<br>👥 Group (3-4 log) - ₹149 / hr<br><br><b>Offer:</b> Pehli Booking pe ₹20 OFF. Payment pehle karna hoga.</p></div>
 </div>
 
 <div id="profilePage" class="hidden">
@@ -108,35 +122,38 @@ label{font-size:13px;color:#555;font-weight:600}
 <div class="card" style="text-align:center">
 <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#FF5A5F,#FF8A5F);display:flex;align-items:center;justify-content:center;font-size:52px;color:white;font-weight:900;margin:0 auto 10px">H</div>
 <h2>Himanshu Maurya</h2><p class="small">Roorkee, Uttarakhand • Student</p>
-<div style="margin-top:10px"><span class="tag">4.9 Rating - 86 Reviews</span><span class="tag">120+ Time Spend</span></div>
-<p class="small" style="margin-top:10px">Video Call bhi available hai - Dur wale log bhi baat kar sakte hai.</p>
+<div style="margin-top:10px"><span class="tag">⭐ 4.9 Rating</span><span class="tag">✅ 120+ Time Spend</span></div>
 </div>
-<div class="card"><b>Meri Location</b><p class="small" style="margin-top:6px">Roorkee, Uttarakhand<br>Milne ki jagah: Public Place hi hogi - IIT Campus, Chai Shop, Park, Library.</p></div>
-<div class="card"><b>Safety Rules</b><p class="small" style="margin-top:6px;line-height:1.7">1. Sirf Public Place pe milenge<br>2. Din me milna prefer karenge<br>3. Sirf friendly time spend - Video Call pe bhi respect se baat<br>4. Dono ko comfortable hona chahiye</p></div>
-<div class="card" style="background:#FFE8E9"><b>Koi Problem?</b><button class="btn btn-green" onclick="helpMsg()">Problem Report Karo</button></div>
+<div class="card earn"><b>💰 Meri Kamayi - Is Mahine</b><div class="row" style="margin-top:10px"><span style="font-size:32px;font-weight:900">₹4,250</span><span style="background:#25D366;padding:6px 12px;border-radius:20px;font-size:12px">+ ₹850 Is Hafte</span></div><p class="small" style="color:#ccc;margin-top:8px">Talk: ₹980 • Study: ₹1,580 • Gaming: ₹1,190 • Ghoomna: ₹500</p></div>
+<div class="card"><b>📍 Meri Location</b><p class="small" style="margin-top:6px">Roorkee, Uttarakhand<br>Milne ki jagah: Public Place hi hogi - IIT Campus, Chai Shop, Park, Library.</p></div>
+<div class="card"><b>🛡️ Safety Rules</b><p class="small" style="margin-top:6px;line-height:1.7">1. Sirf Public Place pe milenge<br>2. Din me milna prefer karenge<br>3. Sirf friendly time spend<br>4. Dono ko comfortable hona chahiye</p></div>
+</div>
+
+<div id="galleryPage" class="hidden">
+<div class="top"><div class="logo">Photo <span>Gallery</span></div><div class="pill">Memories</div></div>
+<h1 style="font-size:26px">Hamari Yaadein 📸</h1><p class="sub">Jin logo ke saath maine time spend kiya, unki photos.</p>
+<div class="card"><div class="gallery" id="gal2"></div><button class="btn btn-dark" onclick="document.getElementById('photoInp').click()">📸 Photo Add Karo</button></div>
 </div>
 
 <div class="nav">
-<button id="nHome" class="active" onclick="show('home')"><b>Home</b>Home</button>
-<button id="nBook" onclick="show('book')"><b>Book</b>Book Karo</button>
-<button id="nProfile" onclick="show('profile')"><b>Profile</b>Profile</button>
+<button id="nHome" class="active" onclick="show('home')"><b>🏠</b>Home</button>
+<button id="nBook" onclick="show('book')"><b>📩</b>Book</button>
+<button id="nGallery" onclick="show('gallery')"><b>📸</b>Photos</button>
+<button id="nProfile" onclick="show('profile')"><b>👤</b>Profile</button>
 </div>
 
 <script>
 let myNumber='919721906198';
-let stars=5;
-function show(p){document.getElementById('homePage').classList.toggle('hidden',p!=='home');document.getElementById('bookPage').classList.toggle('hidden',p!=='book');document.getElementById('profilePage').classList.toggle('hidden',p!=='profile');document.getElementById('nHome').classList.toggle('active',p==='home');document.getElementById('nBook').classList.toggle('active',p==='book');document.getElementById('nProfile').classList.toggle('active',p==='profile');window.scrollTo(0,0)}
-function selectService(s){let sel=document.getElementById('uService');for(let i=0;i<sel.options.length;i++){if(sel.options[i].text.includes(s)) sel.selectedIndex=i}if(s==='Video Call'){document.getElementById('uMode').selectedIndex=1}show('book')}
+function show(p){document.getElementById('homePage').classList.toggle('hidden',p!=='home');document.getElementById('bookPage').classList.toggle('hidden',p!=='book');document.getElementById('galleryPage').classList.toggle('hidden',p!=='gallery');document.getElementById('profilePage').classList.toggle('hidden',p!=='profile');document.getElementById('nHome').classList.toggle('active',p==='home');document.getElementById('nBook').classList.toggle('active',p==='book');document.getElementById('nGallery').classList.toggle('active',p==='gallery');document.getElementById('nProfile').classList.toggle('active',p==='profile');window.scrollTo(0,0);document.getElementById('gal2').innerHTML=document.getElementById('gal').innerHTML}
+function selectService(s){let sel=document.getElementById('uService');for(let i=0;i<sel.options.length;i++){if(sel.options[i].text.includes(s.split(' ')[0])) sel.selectedIndex=i}show('book')}
 function sendWA(){
-let n=document.getElementById('uName').value||'';let ph=document.getElementById('uPhone').value||'';let ser=document.getElementById('uService').value;let mode=document.getElementById('uMode').value;let tm=document.getElementById('uTime').value;let wh=document.getElementById('uWhen').value;let loc=document.getElementById('uLoc').value||'';let msg=document.getElementById('uMsg').value||'';
+let n=document.getElementById('uName').value||'';let ph=document.getElementById('uPhone').value||'';let ser=document.getElementById('uService').value;let tm=document.getElementById('uTime').value;let wh=document.getElementById('uWhen').value;let loc=document.getElementById('uLoc').value||'';let msg=document.getElementById('uMsg').value||'';
 if(!n || !loc){alert('Please Apna Naam aur Location bharo!');return}
-let text='Hi Himanshu! Main TimeBuddy website se bol raha/rahi hu.%0A%0A*Naam:* '+encodeURIComponent(n)+'%0A*Number:* '+encodeURIComponent(ph)+'%0A*Chahiye:* '+encodeURIComponent(ser)+'%0A*Mode:* '+encodeURIComponent(mode)+'%0A*Time:* '+encodeURIComponent(tm)+'%0A*Kab:* '+encodeURIComponent(wh)+'%0A*Location:* '+encodeURIComponent(loc)+'%0A*Message:* '+encodeURIComponent(msg)+'%0A%0AApna Rate aur Time bata do please!';
+let text='Hi Himanshu! Main TimeBuddy website se bol raha/rahi hu.%0A%0A*Mera Naam:* '+encodeURIComponent(n)+'%0A*Number:* '+encodeURIComponent(ph)+'%0A*Chahiye:* '+encodeURIComponent(ser)+'%0A*Time:* '+encodeURIComponent(tm)+'%0A*Kab:* '+encodeURIComponent(wh)+'%0A*Location:* '+encodeURIComponent(loc)+'%0A*Message:* '+encodeURIComponent(msg)+'%0A%0AApna Rate aur Time bata do please!';
 window.open('https://wa.me/'+myNumber+'?text='+text,'_blank');
 }
 function helpMsg(){let t='Hi Himanshu! Mujhe TimeBuddy App me problem aa rahi hai. Please help karo. Meri problem ye hai: ';window.open('https://wa.me/'+myNumber+'?text='+encodeURIComponent(t),'_blank')}
-function addPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){let d=document.createElement('div');d.innerHTML='<img src="'+r.result+'">';document.getElementById('gal').prepend(d);alert('Photo add ho gayi!')};r.readAsDataURL(f)}
-function setStar(n){stars=n;document.querySelectorAll('.star-btn').forEach((b,i)=>{b.classList.toggle('active',i<n)})}
-function addReview(){let n=document.getElementById('revName').value||'Guest';let t=document.getElementById('revText').value||'Bahut accha laga!';let d=document.createElement('div');d.style.cssText='background:white;padding:12px;border-radius:12px;margin-top:8px';d.innerHTML='<b>'+n+' '+'⭐'.repeat(stars)+'</b><p class="small" style="margin-top:4px">'+t+'</p>';document.getElementById('reviewList').prepend(d);document.getElementById('revName').value='';document.getElementById('revText').value='';alert('Review post ho gaya! Thanks!')}
+function addPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){let d=document.createElement('div');d.innerHTML='<img src="'+r.result+'">';document.getElementById('gal').prepend(d);alert('Photo add ho gayi! 📸')};r.readAsDataURL(f)}
 </script>
 </body>
-                                                                                                </html>
+                                                                                                                                                                                                                     </html>
